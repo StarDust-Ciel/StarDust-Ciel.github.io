@@ -157,7 +157,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", function() {
-        const windows = document.querySelectorAll('.window');
+        const windows = document.querySelectorAll('.window, .portfolio-item');
         windows.forEach((w, idx) => {
           const delay = 80 + 80 * idx;
           w.classList.add('pop', 'stagger');
@@ -189,11 +189,18 @@
 
       .portfolio-item {
         position: relative;
-        width: 260px;
-        height: 260px;
+        flex: 1 1 360px;
+        max-width: 420px;
+        aspect-ratio: 1;
         overflow: hidden;
         border: 4px solid #c0c0c0;
         box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+      }
+
+      @media (max-width: 480px) {
+        .portfolio-item {
+          flex-basis: 100%;
+        }
       }
 
       .portfolio-img {
@@ -308,7 +315,7 @@
       <div class="portfolio-grid">
 
         <div class="portfolio-item" data-modal="portfolioModal1">
-          <img class="portfolio-img" src="confusion_random_forest.png" alt="Intrusion Detection System">
+          <img class="portfolio-img" src="sauce/confusion_random_forest.png" alt="Intrusion Detection System">
           <div class="caption">
             <div class="caption-content">
               <h4>Intrusion Detection System</h4>
@@ -318,7 +325,7 @@
         </div>
 
         <div class="portfolio-item" data-modal="portfolioModal2">
-          <img class="portfolio-img" src="fig5_allocation_ts.png" alt="DRL Bandwith Allocation">
+          <img class="portfolio-img" src="sauce/fig5_allocation_ts.png" alt="DRL Bandwith Allocation">
           <div class="caption">
             <div class="caption-content">
               <h4>DRL Bandwith Allocation</h4>
